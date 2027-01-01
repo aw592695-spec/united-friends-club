@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251c">
+<meta name="description" content="United Friends Club Mini Football Tournament 2027 offline manager">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>UFC Tournament 2027</title>
+<style>
+:root{--bg:#0d1914;--panel:#172a21;--panel2:#20392c;--green:#35b56c;--mint:#b8f0ca;--text:#f4fff7;--muted:#a9c4b2;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{padding:20px 17px 15px;background:linear-gradient(135deg,#173d2a,#10251c);border-bottom:1px solid #31513d}
+.brand{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;font-size:27px;letter-spacing:1px}.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px}
+.hero{margin-top:16px;padding:17px;border-radius:16px;background:linear-gradient(120deg,#24563b,#173425);border:1px solid #3c704e}
+.hero h1{font-size:22px;margin:0 0 4px}.hero p{font-size:12px;color:#d1ead8;margin:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:12px;background:var(--bg);position:sticky;top:0;z-index:2}
+nav button{background:var(--panel);color:var(--muted);border:1px solid #294638;border-radius:10px;padding:10px 2px;font-size:11px}
+nav button.active{background:var(--green);color:#07170d;font-weight:800}
+main{padding:14px;max-width:680px;margin:auto}.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:4px 0 13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat,.card{background:var(--panel);border:1px solid #294638;border-radius:13px;padding:14px;margin-bottom:10px}
+.stat b{font-size:27px;display:block;color:var(--mint)}.stat span,.muted{font-size:12px;color:var(--muted)}
+input,select{width:100%;padding:12px;margin:5px 0 9px;background:#0f2018;border:1px solid #345541;border-radius:9px;color:var(--text);font:inherit}
+button{font:inherit;cursor:pointer}.primary{background:var(--green);color:#07170d;border:0;border-radius:9px;padding:11px 14px;font-weight:800}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid #42654d;border-radius:9px;padding:9px 12px}
+.danger{background:#482525;color:#ffdada;border:1px solid #7b4141;border-radius:9px;padding:8px 10px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.teamrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #294638}.teamrow:last-child{border:0}
+.matchscore{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}.score{font-size:28px;font-weight:900;color:var(--mint)}
+.matchscore strong{font-size:13px}.small{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px 6px;text-align:left;border-bottom:1px solid #294638}th{color:var(--mint)}
+.empty{text-align:center;color:var(--muted);padding:22px 8px}.footer{text-align:center;color:#789584;font-size:11px;padding:25px 0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e5ffec;color:#10251c;padding:10px 16px;border-radius:20px;display:none;font-size:13px;z-index:5}
+</style></head>
+<body>
+<header><div class="brand"><div><div class="logo">⚽ UFC</div><div class="sub">UNITED FRIENDS CLUB</div></div><div class="sub">2027 SEASON</div></div>
+<div class="hero"><h1>MINI FOOTBALL TOURNAMENT 2027</h1><p>টুর্নামেন্ট ম্যানেজমেন্ট • Offline Edition</p></div></header>
+<nav>
+<button class="active" data-page="home">হোম</button><button data-page="teams">দল</button><button data-page="matches">ম্যাচ</button><button data-page="table">পয়েন্ট</button>
+</nav>
+<main>
+<section id="home" class="page active"><h2>টুর্নামেন্ট ড্যাশবোর্ড</h2>
+<div class="stats"><div class="stat"><b id="teamCount">0</b><span>মোট দল</span></div><div class="stat"><b id="matchCount">0</b><span>মোট ম্যাচ</span></div><div class="stat"><b id="playedCount">0</b><span>সম্পন্ন ম্যাচ</span></div><div class="stat"><b id="goalCount">0</b><span>মোট গোল</span></div></div>
+<div class="card"><h3>দ্রুত কাজ</h3><div class="row"><button class="primary" onclick="showPage('teams')">+ দল যোগ</button><button class="secondary" onclick="showPage('matches')">ম্যাচ পরিচালনা</button></div></div>
+<div class="card"><h3>সর্বশেষ ম্যাচ</h3><div id="recent" class="muted">এখনো কোনো ম্যাচ যোগ করা হয়নি।</div></div>
+<div class="card"><h3>তথ্য সংরক্ষণ</h3><p class="muted">তোমার তথ্য এই ফোনের ব্রাউজারে সংরক্ষিত থাকবে। ব্যাকআপ রাখতে JSON ফাইল ডাউনলোড করো।</p><div class="row"><button class="secondary" onclick="backup()">ব্যাকআপ নাও</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">ব্যাকআপ ফেরত আনো</button></div><input id="restoreFile" type="file" accept="application/json" hidden onchange="restore(event)"></div>
+</section>
+<section id="teams" class="page"><h2>দল ও খেলোয়াড়</h2><div class="card"><label>দলের নাম</label><input id="teamName" placeholder="যেমন: Friends FC"><label>ক্যাপ্টেনের নাম (ঐচ্ছিক)</label><input id="captain" placeholder="ক্যাপ্টেনের নাম"><button class="primary" onclick="addTeam()">দল যোগ করুন</button></div><div class="card"><h3>নিবন্ধিত দল</h3><div id="teamList" class="muted">কোনো দল নেই।</div></div></section>
+<section id="matches" class="page"><h2>ম্যাচ ও স্কোর</h2><div class="card"><h3>নতুন ম্যাচ</h3><label>প্রথম দল</label><select id="teamA"></select><label>দ্বিতীয় দল</label><select id="teamB"></select><label>তারিখ / সময় (ঐচ্ছিক)</label><input id="matchDate" placeholder="যেমন: ১০ জানুয়ারি, বিকাল ৪টা"><button class="primary" onclick="addMatch()">ম্যাচ তৈরি করুন</button></div><div id="matchList"></div></section>
+<section id="table" class="page"><h2>পয়েন্ট টেবিল</h2><div class="card"><div class="muted">জয় = ৩ পয়েন্ট, ড্র = ১ পয়েন্ট, হার = ০ পয়েন্ট।</div><div id="standings"></div></div></section>
+<div class="footer">UNITED FRIENDS CLUB • UFC 2027<br>Offline Tournament Manager</div>
+</main><div id="toast"></div>
+<script>
+const KEY='ufcTournament2027';
+let data={teams:[],matches:[]};
+try{const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved)}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function addTeam(){let name=document.getElementById('teamName').value.trim(),captain=document.getElementById('captain').value.trim();if(!name)return toast('দলের নাম লিখুন');if(data.teams.some(t=>t.name.toLowerCase()===name.toLowerCase()))return toast('এই দলটি আগে যোগ করা হয়েছে');data.teams.push({id:Date.now(),name,captain});document.getElementById('teamName').value='';document.getElementById('captain').value='';save();toast('দল যোগ হয়েছে')}
+function delTeam(id){if(data.matches.some(m=>m.a===id||m.b===id))return toast('এই দল ম্যাচে আছে, আগে ম্যাচ মুছুন');if(confirm('দলটি মুছে ফেলবেন?')){data.teams=data.teams.filter(t=>t.id!==id);save()}}
+function addMatch(){let a=+document.getElementById('teamA').value,b=+document.getElementById('teamB').value;if(!a||!b||a===b)return toast('দুটি আলাদা দল নির্বাচন করুন');data.matches.push({id:Date.now(),a,b,sa:0,sb:0,date:document.getElementById('matchDate').value.trim(),played:false});document.getElementById('matchDate').value='';save();toast('ম্যাচ তৈরি হয়েছে')}
+function score(id,side,delta){let m=data.matches.find(x=>x.id===id);m[side]=Math.max(0,m[side]+delta);m.played=false;save()}
+function finish(id){let m=data.matches.find(x=>x.id===id);m.played=true;save();toast('ফলাফল সংরক্ষিত')}
+function undo(id){let m=data.matches.find(x=>x.id===id);m.played=false;save()}
+function delMatch(id){if(confirm('ম্যাচটি মুছে ফেলবেন?')){data.matches=data.matches.filter(m=>m.id!==id);save()}}
+function render(){let $=id=>document.getElementById(id);$('teamCount').textContent=data.teams.length;$('matchCount').textContent=data.matches.length;$('playedCount').textContent=data.matches.filter(m=>m.played).length;$('goalCount').textContent=data.matches.reduce((n,m)=>n+m.sa+m.sb,0);
+$('teamList').innerHTML=data.teams.length?data.teams.map(t=>`<div class="teamrow"><div><b>${esc(t.name)}</b><div class="small">${t.captain?'ক্যাপ্টেন: '+esc(t.captain):'ক্যাপ্টেন দেওয়া হয়নি'}</div></div><button class="danger" onclick="delTeam(${t.id})">মুছুন</button></div>`).join(''):'কোনো দল নেই।';
+['teamA','teamB'].forEach(id=>{let old=$(id).value;$(id).innerHTML='<option value="">দল নির্বাচন করুন</option>'+data.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');if([...$(id).options].some(o=>o.value===old))$(id).value=old});
+$('matchList').innerHTML=data.matches.length?data.matches.map(m=>{let a=data.teams.find(t=>t.id===m.a)?.name||'অজানা দল',b=data.teams.find(t=>t.id===m.b)?.name||'অজানা দল';return `<div class="card"><div class="small">${m.played?'✓ ফলাফল চূড়ান্ত':'চলমান / নির্ধারিত'} ${m.date?' • '+esc(m.date):''}</div><div class="matchscore"><div><strong>${esc(a)}</strong><div class="score">${m.sa}</div><button class="secondary" onclick="score(${m.id},'sa',1)">+ গোল</button> <button class="secondary" onclick="score(${m.id},'sa',-1)">−</button></div><b>VS</b><div><strong>${esc(b)}</strong><div class="score">${m.sb}</div><button class="secondary" onclick="score(${m.id},'sb',1)">+ গোল</button> <button class="secondary" onclick="score(${m.id},'sb',-1)">−</button></div></div><div class="row" style="margin-top:12px"><button class="primary" onclick="finish(${m.id})">ফলাফল চূড়ান্ত</button><button class="secondary" onclick="undo(${m.id})">আবার খুলুন</button><button class="danger" onclick="delMatch(${m.id})">মুছুন</button></div></div>`}).join(''):'<div class="empty">এখনো কোনো ম্যাচ নেই। আগে দল যোগ করুন।</div>';
+let stats=data.teams.map(t=>{let p=0,w=0,d=0,l=0,gf=0,ga=0;data.matches.filter(m=>m.played&&(m.a===t.id||m.b===t.id)).forEach(m=>{let own=m.a===t.id?m.sa:m.sb,opp=m.a===t.id?m.sb:m.sa;gf+=own;ga+=opp;if(own>opp){w++;p+=3}else if(own===opp){d++;p++}else l++});return {...t,p,w,d,l,gf,ga,gd:gf-ga}}).sort((a,b)=>b.p-a.p||b.gd-a.gd||b.gf-a.gf);
+$('standings').innerHTML=stats.length?`<table><thead><tr><th>দল</th><th>খেলা</th><th>জয়</th><th>ড্র</th><th>হার</th><th>গোল</th><th>পয়েন্ট</th></tr></thead><tbody>${stats.map(t=>`<tr><td>${esc(t.name)}</td><td>${t.w+t.d+t.l}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga}</td><td><b>${t.p}</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">দল যোগ করলে পয়েন্ট টেবিল দেখা যাবে।</div>';
+let recent=data.matches[data.matches.length-1];$('recent').textContent=recent?`${data.teams.find(t=>t.id===recent.a)?.name||'দল'} ${recent.sa} - ${recent.sb} ${data.teams.find(t=>t.id===recent.b)?.name||'দল'} (${recent.played?'চূড়ান্ত':'চূড়ান্ত নয়'})`:'এখনো কোনো ম্যাচ যোগ করা হয়নি।';
+}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='UFC-Tournament-2027-Backup.json';a.click();URL.revokeObjectURL(a.href);toast('ব্যাকআপ ডাউনলোড হচ্ছে')}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.teams)||!Array.isArray(d.matches))throw 0;if(confirm('বর্তমান তথ্য বদলে ব্যাকআপের তথ্য আনবেন?')){data=d;save();toast('ব্যাকআপ ফেরত আনা হয়েছে')}}catch(_){toast('সঠিক ব্যাকআপ ফাইল নয়')}};r.readAsText(f);e.target.value=''}
+render();
+</script><script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
