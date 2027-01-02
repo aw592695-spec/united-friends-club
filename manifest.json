@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "United Friends Club",
-  "short_name": "UFC Club",
+  "name": "UFC",
+  "short_name": "UFC",
   "description": "United Friends Club Football Tournament and Match Manager",
   "lang": "bn",
   "start_url": "./index.html",

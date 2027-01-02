@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ufc-club-pwa-v3';
+const CACHE_NAME = 'ufc-club-pwa-v15';
 const APP_SHELL = [
   './',
   './index.html',
