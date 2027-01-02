@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "United Friends Club",
+  "short_name": "UFC Club",
+  "description": "United Friends Club Football Tournament and Match Manager",
+  "lang": "bn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07130e",
+  "theme_color": "#10251c",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
